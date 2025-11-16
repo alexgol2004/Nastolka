@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Правила сталкерской ролевой системы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            padding: 20px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(45, 45, 45, 0.9);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #555;
+        }
+
+        h1 {
+            color: #ff8c00;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            color: #ffa500;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+        }
+
+        h3 {
+            color: #ffb347;
+            margin: 20px 0 10px 0;
+        }
+
+        h4 {
+            color: #ffc107;
+            margin: 15px 0 8px 0;
+        }
+
+        .section {
+            background-color: rgba(58, 58, 58, 0.8);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #ff8c00;
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        li:before {
+            content: "•";
+            color: #ff8c00;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-category {
+            background-color: rgba(69, 69, 69, 0.8);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #555;
+        }
+
+        .perk-level {
+            background-color: rgba(80, 80, 80, 0.8);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 4px;
+            border-left: 3px solid #ff8c00;
+            font-size: 0.9em;
+        }
+
+        .combined-skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-combo {
+            background-color: rgba(69, 69, 69, 0.8);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #666;
+        }
+
+        .debuff {
+            background-color: rgba(90, 58, 58, 0.8);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border-left: 3px solid #ff4444;
+        }
+
+        .weapon-type {
+            background-color: rgba(69, 69, 69, 0.8);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #555;
+        }
+
+        .perk-level:nth-child(even) {
+            background-color: rgba(85, 85, 85, 0.8);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Правила сталкерской ролевой системы</h1>
+        </header>
+
+        <section class="section">
+            <h2>Основные правила перемещения и боя</h2>
+            
+            <h3>Перемещение на глобальной карте</h3>
+            <ul>
+                <li>Перемещение на одну гексу на глобальной карте - 15 минут игрового времени</li>
+                <li>Вне боя по команде ГМа игроки переходят в режим пошагового перемещения</li>
+                <li>Скорость перемещения зависит от прокачки персонажа</li>
+                <li>Использование всех очков передвижения означает конец хода</li>
+            </ul>
+
+            <h3>Боевая система</h3>
+            <h4>Инициатива:</h4>
+            <ul>
+                <li>В начале боя все стороны кидают кубик d20 на инициативу</li>
+                <li>Первой ходит сторона с наибольшим результатом</li>
+                <li>При переходе на чужую сторону выбирается инициатива этой стороны</li>
+                <li>При атаке из скрытности инициатива не роллится - вы ходите первыми</li>
+            </ul>
+
+            <h4>Очки действия (ОД):</h4>
+            <ul>
+                <li>В бою у персонажа 2 ОД</li>
+                <li>Перемещение и смена положения тела - 1 ОД</li>
+                <li>Стрельба - 1 ОД и завершение хода</li>
+                <li>Метание оружия или гранаты - 1 ОД и завершение хода</li>
+                <li>Использование медицины из разгрузки - 1 ОД (кроме стимпаков)</li>
+                <li>Рукопашный бой - 1 ОД без завершения хода (можно бить два раза за ход)</li>
+                <li>Открыть рюкзак - 1 ОД</li>
+                <li>Достать что-то из рюкзака - 1 ОД</li>
+                <li>Вскарабкаться на укрытие - 2 ОД</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Положения тела</h2>
+            <ul>
+                <li><strong>Стоя</strong> - никаких баффов/дебаффов</li>
+                <li><strong>Сидя</strong> - возможность сесть за укрытие (1 ОД)</li>
+                <li><strong>Пикнуть из-за угла</strong> - стрельба по вам с помехой</li>
+                <li><strong>Лежа</strong> - +1 к меткости огнестрельного оружия, -1 к меткости метательного</li>
+            </ul>
+
+            <h3>Состояние "плашмя"</h3>
+            <ul>
+                <li>Вызывается критом от дробовика или снайперской винтовки</li>
+                <li>По цели всегда атака с преимуществом</li>
+                <li>Тратится ход на восстановление (2 ОД)</li>
+                <li>Крит попадание считается попаданием в голову (двойной урон)</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Типы оружия</h2>
+            <div class="stats-grid">
+                <div class="weapon-type">
+                    <h3>Пистолет</h3>
+                    <ul>
+                        <li>Лёгкое ношение</li>
+                        <li>Стрельба с двух рук без прокачки</li>
+                        <li>Некоторые - оружие скрытого ношения</li>
+                    </ul>
+                </div>
+
+                <div class="weapon-type">
+                    <h3>Пистолет-пулемет</h3>
+                    <ul>
+                        <li>Высокая точность на малой дистанции</li>
+                        <li>Стрельба очередями (темп минимум 3)</li>
+                        <li>Стрельба с двух рук с прокачкой</li>
+                    </ul>
+                </div>
+
+                <div class="weapon-type">
+                    <h3>Дробовик</h3>
+                    <ul>
+                        <li>Большой урон вблизи</li>
+                        <li>Сплеш урон по соседним целям (50%)</li>
+                        <li>Крит отбрасывает на 1 клетку</li>
+                        <li>-1 урон по людям, +2 по другим</li>
+                    </ul>
+                </div>
+
+                <div class="weapon-type">
+                    <h3>Штурмовая винтовка</h3>
+                    <ul>
+                        <li>Универсальное оружие</li>
+                        <li>Свободный выбор темпа</li>
+                        <li>Обширный выбор модификаций</li>
+                    </ul>
+                </div>
+
+                <div class="weapon-type">
+                    <h3>Снайперская винтовка</h3>
+                    <ul>
+                        <li>Высокая точность и мощь</li>
+                        <li>Бронепробитие, дальность</li>
+                        <li>Штраф к перемещению</li>
+                        <li>Особенность "Пуля на вылет"</li>
+                    </ul>
+                </div>
+
+                <div class="weapon-type">
+                    <h3>Пулемёт</h3>
+                    <ul>
+                        <li>Сокрушительная мощь</li>
+                        <li>Попадание по нескольким целям</li>
+                        <li>Большой вес и отдача</li>
+                        <li>Штрафы к эргономике</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Характеристики персонажа</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-category">
+                    <h3>Сила</h3>
+                    <div class="perk-level">1. Грузоподъемность 20кг, 20 ХП</div>
+                    <div class="perk-level">2. Грузоподъемность +5кг, +2 ХП, возможность использовать парное оружие</div>
+                    <div class="perk-level">3. Грузоподъемность +5кг, +2 ХП, +3 к кубику метания гранат</div>
+                    <div class="perk-level">4. Грузоподъемность +5кг, +2 ХП, контроль отдачи +1</div>
+                    <div class="perk-level">5. Грузоподъемность +5кг, +2 ХП, возможность вырубить человека ударом в голову со спины</div>
+                    <div class="perk-level">6. Грузоподъемность +3кг, +2 ХП, возможность стакать одинаковые предметы до 2 единиц</div>
+                    <div class="perk-level">7. Грузоподъемность +2кг, +2 ХП, бонус к любой тяжёлой экипировке разрыв +1</div>
+                    <div class="perk-level">8. +2 ХП, возможность выбить двери 1 и 2 уровня</div>
+                    <div class="perk-level">9. Грузоподъемность +10кг, +6 ХП, абсолютное игнорирование отдачи</div>
+                    <div class="perk-level">10. Броски на любую проверку силы с преимуществом, отсутствие штрафов за тяжёлую экипировку</div>
+                </div>
+
+                <div class="stat-category">
+                    <h3>Ловкость</h3>
+                    <div class="perk-level">1. Скорость передвижения 2 клетки и скрытность</div>
+                    <div class="perk-level">2. Возможность карманной кражи, взлом дверей и сундуков</div>
+                    <div class="perk-level">3. В ночное время способность кражи и маскировки с преимуществом</div>
+                    <div class="perk-level">4. Уворот от ловушек, +3 к метательному оружию, использование предметов без ОД</div>
+                    <div class="perk-level">5. Смена положения тела не тратит ОД, стрельба не завершает ход</div>
+                    <div class="perk-level">6. Скорость передвижения +1, все броски внимательности +1</div>
+                    <div class="perk-level">7. Шаги тише, +2 к маскировке, скрытие предметов 1х1</div>
+                    <div class="perk-level">8. Ловушки невозможно заметить, невидимость в кустах</div>
+                    <div class="perk-level">9. Чувство мутантов в радиусе 5 клеток, иммунитет к пси-полю</div>
+                    <div class="perk-level">10. Взлом с преимуществом, автоматическая маскировка в темноте, тактический перекат</div>
+                </div>
+
+                <div class="stat-category">
+                    <h3>Интеллект</h3>
+                    <div class="perk-level">1. Свежевание мутантов и дичи</div>
+                    <div class="perk-level">2. Возможность помочь товарищам при смерти</div>
+                    <div class="perk-level">3. Возможность ремонтировать предметы в полевых условиях</div>
+                    <div class="perk-level">4. Вы лучше ищете артефакты</div>
+                    <div class="perk-level">5. Бонусы от обвесов без штрафов, заряд тактических устройств +1</div>
+                    <div class="perk-level">6. Медицина +10% к результату использования на себя и +25% на других</div>
+                    <div class="perk-level">7. Высокотехнологичные предметы изнашиваются медленнее</div>
+                    <div class="perk-level">8. Противогазы дают +50% защиты, СЗД - иммунитет к РАД/ХИМ</div>
+                    <div class="perk-level">9. +1 к радиусу и +1 к заряду всех детекторов артефактов</div>
+                    <div class="perk-level">10. Возможность создавать новые предметы по своей фантазии</div>
+                </div>
+
+                <div class="stat-category">
+                    <h3>Харизма</h3>
+                    <div class="perk-level">1. Возможность убеждать, запугивать, торговаться</div>
+                    <div class="perk-level">2. Скидка на услуги всех НПЦ 10%, повышенная награда за квесты</div>
+                    <div class="perk-level">3. Возможность вербовать в отряд НПЦ</div>
+                    <div class="perk-level">4. Двойной бонус к репутации группировок</div>
+                    <div class="perk-level">5. Право на ошибку в диалогах</div>
+                    <div class="perk-level">6. Дополнительный ассортимент торговцев</div>
+                    <div class="perk-level">7. Определение личности через маскировку</div>
+                    <div class="perk-level">8. Враги могут разбегаться в страхе</div>
+                    <div class="perk-level">9. Продажа предметов с наценкой до +60%</div>
+                    <div class="perk-level">10. Все броски харизмы с преимуществом</div>
+                </div>
+
+                <div class="stat-category">
+                    <h3>Удача</h3>
+                    <div class="perk-level">1. Крит попадание при выпадении 1</div>
+                    <div class="perk-level">2. 10% шанс найти тайник при обыске трупа</div>
+                    <div class="perk-level">3. Меткость +1, поиск хлама +3</div>
+                    <div class="perk-level">4. +1 предмет с трупов, ночью х2 лут</div>
+                    <div class="perk-level">5. Шанс игнорировать эффект "Плашмя"</div>
+                    <div class="perk-level">6. Меткость +1, +1% к шансу крита</div>
+                    <div class="perk-level">7. Тайники +50% лута</div>
+                    <div class="perk-level">8. Противники падают при крите</div>
+                    <div class="perk-level">9. Обвесы +1 к меткости и пробитию</div>
+                    <div class="perk-level">10. Двойная добыча, перк "Везунчик"</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Комбинированные навыки</h2>
+            <div class="combined-skills">
+                <div class="skill-combo">
+                    <strong>Харизма 7, Ловкость 4:</strong> Маскировка под другие группировки
+                </div>
+                <div class="skill-combo">
+                    <strong>Сила 8, Ловкость 8:</strong> Взлом замков тайников силой
+                </div>
+                <div class="skill-combo">
+                    <strong>Интеллект 8, Удача 10:</strong> 2 артефакта вместо 1
+                </div>
+                <div class="skill-combo">
+                    <strong>Сила 6, Ловкость 6:</strong> Стрельба с двух оружий
+                </div>
+                <div class="skill-combo">
+                    <strong>Сила 10, Удача 10:</strong> Выживание при смертельном уроне
+                </div>
+                <div class="skill-combo">
+                    <strong>Ловкость 4, Интеллект 3:</strong> Сошки на половинчатых укрытиях
+                </div>
+                <div class="skill-combo">
+                    <strong>Ловкость 7, Сила 7, Удача 4:</strong> 100% крит атака в темноте
+                </div>
+                <div class="skill-combo">
+                    <strong>Сила 2, Интеллект 2:</strong> Скрафтить самопал
+                </div>
+                <div class="skill-combo">
+                    <strong>Интеллект 6, Ловкость 6:</strong> Взлом электронных устройств
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Создание персонажа</h2>
+            <ul>
+                <li>Начальные ресурсы: 2500 РУБ, ПМ, 16 патронов, базовое снаряжение</li>
+                <li>Изначально 3 очка распределения характеристик</li>
+                <li>За каждый выбранный дебафф - +1 очко характеристик</li>
+            </ul>
+
+            <h3>Дебаффы</h3>
+            <div class="debuff">
+                <strong>Курильщик:</strong> Необходимость курить каждые 10 часов
+            </div>
+            <div class="debuff">
+                <strong>Алкоголик:</strong> Необходимость пить каждые 10 часов
+            </div>
+            <div class="debuff">
+                <strong>Маньяк:</strong> РП отыгрыш злого персонажа, казни пленных
+            </div>
+            <div class="debuff">
+                <strong>Плохое зрение:</strong> Необходимость носить очки
+            </div>
+            <div class="debuff">
+                <strong>Ненависть к Зоне:</strong> Невозможность свежевать мутантов и искать артефакты
+            </div>
+            <div class="debuff">
+                <strong>Волк-одиночка:</strong> Передвижение строго в одиночку
+            </div>
+            <div class="debuff">
+                <strong>Наркоман:</strong> Необходимость употреблять наркотики раз в 24 часа
+            </div>
+            <div class="debuff">
+                <strong>Хроническая усталость:</strong> Усталость накапливается вдвойне
+            </div>
+            <div class="debuff">
+                <strong>Известный подонок:</strong> Группировки настроены недружелюбно
+            </div>
+            <div class="debuff">
+                <strong>Бедный хардкор:</strong> Начало игры без предметов и денег
+            </div>
+			<div class="debuff">
+                <strong>Джо Байден:</strong> Засраны все двери в сортирах
+				<img src="image11.jpg" alt="Сталкер" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 15px rgba(255, 140, 0, 0.5);">
+            </div>
+        </section>
+    </div>
+</body>
+</html>
